@@ -7,13 +7,15 @@ configuration {
   show-icons: true;
 }
 
-@theme "/dev/nul"
+@theme "/dev/null"
 
 * {
-  bg: #061E29;
-  second-bg: #1B3C53;
-  accent: #4DB5BD; /* Warna tambahan untuk pemanis */
-  text-color: #FFFDE1;
+  bg:         #0a0a0a;
+  second-bg:  #161616;
+  selected-bg:#1e1e1e;
+  text:       #e0e0e0;
+  subtext:    #aaaaaa;
+  accent:     #ff5555;
 
   background-color: transparent;
   border: 0;
@@ -25,8 +27,8 @@ configuration {
 window {
   width: 40%;
   background-color: @bg;
-  border: 2px;
-  border-color: @second-bg;
+  border: 1px;
+  border-color: #1e1e1e;
   border-radius: 12px;
 }
 
@@ -35,39 +37,42 @@ mainbox {
   children: [ inputbar, listview ];
 }
 
-/* Bagian Input (Pencarian) */
+/* ── Input ───────────────────────────────────── */
 inputbar {
   background-color: @second-bg;
   children: [ prompt, entry ];
   border-radius: 8px;
-  margin: 0 0 15px 0;
+  margin: 0 0 12px 0;
   padding: 10px;
 }
 
 prompt {
   padding: 0 10px 0 5px;
-  text-color: @accent;
+  text-color: @subtext;
   font: "JetBrainsMono Nerd Font Bold 12";
 }
 
 entry {
+  text-color: @text;
   placeholder: "Cari...";
-  placeholder-color: @accent;
+  placeholder-color: #444444;
 }
 
-/* Bagian List Hasil */
+/* ── List ────────────────────────────────────── */
 listview {
   layout: vertical;
-  spacing: 5px;
+  spacing: 4px;
   lines: 8;
   fixed-height: true;
 }
 
 element {
   padding: 8px;
-  border-radius: 6px;
+  border-radius: 8px;
   orientation: horizontal;
   cursor: pointer;
+  text-color: @subtext;
+  background-color: transparent;
 }
 
 element-icon {
@@ -80,8 +85,8 @@ element-text {
   text-color: inherit;
 }
 
-/* Efek saat dipilih */
+/* ── Selected ────────────────────────────────── */
 element selected {
-  background-color: @second-bg;
-  text-color: @accent;
+  background-color: @selected-bg;
+  text-color: @text;
 }
